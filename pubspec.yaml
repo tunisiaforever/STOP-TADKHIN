@@ -1,0 +1,11 @@
+name: stop_tadkhin
+description: كف عن التدخين
+version: 1.0.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+flutter:
+  uses-material-design: true

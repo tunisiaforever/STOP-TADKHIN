@@ -1,0 +1,20 @@
+workflows:
+  android-debug:
+    name: STOP TADKHIN Android APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android project files
+        script: |
+          flutter create --platforms=android --project-name=stop_tadkhin --org=com.stoptadkhin /tmp/stop_tadkhin_scaffold
+          cp -R /tmp/stop_tadkhin_scaffold/android "$CM_BUILD_DIR/"
+      - name: Get dependencies
+        script: |
+          flutter pub get
+      - name: Build installable APK
+        script: |
+          flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
